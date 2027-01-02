@@ -19,9 +19,10 @@ pipeline {
         }
       }
     }
-    stage('deploy end') {
+    stage('send diff') {
       steps {
-        slackSend message: "${env.JOB_NAME} #${env.BUILD_NUMBER} End", color: 'good'
+        lastChanges since: 'PREVIOUS_REVISION', format: 'SIDE', matching: 'LINE'
+        slackSend message: "${env.JOB_NAME} #${env.BUILD_NUMBER} End\n<${env.BUILD_URL}last-changes/|변경 내역 보기>", color: 'good'
       }
     }
   }
